@@ -1,0 +1,6 @@
+import{j as e}from"./vendor-query-CJfNEHEV.js";import{c as r,B as s}from"./index-D9l0SVCt.js";import{u as o}from"./vendor-i18n-fnf-0X_O.js";import{L as a}from"./vendor-react-DKFpmBjv.js";import"./vendor-motion-BlBm66gi.js";/**
+ * @license lucide-react v0.446.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const m=r("Compass",[["path",{d:"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",key:"9ktpf1"}],["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}]]),l=()=>{const{t}=o();return e.jsxs("div",{className:"mx-auto mt-16 max-w-md rounded-lg border border-border bg-surface p-8 text-center",children:[e.jsx("div",{className:"mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-muted text-ink-muted",children:e.jsx(m,{className:"h-6 w-6","aria-hidden":"true"})}),e.jsx("h1",{className:"mt-4 text-xl font-bold text-ink",children:t("errors.notFoundTitle","404 - Page not found")}),e.jsx("p",{className:"mt-2 text-sm text-ink-muted",children:t("errors.notFoundMessage","The page you requested does not exist or may have moved.")}),e.jsx("div",{className:"mt-6",children:e.jsx(a,{to:"/",children:e.jsx(s,{variant:"primary",children:t("errors.goHome","Return to dashboard")})})})]})};export{l as NotFoundPage};

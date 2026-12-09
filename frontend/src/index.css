@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Plus Jakarta Fallback';
+  src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');
+  size-adjust: 103%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Tamil Fallback';
+  src: local('Nirmala UI'), local('Latha'), local('Tamil Sangam MN'), local('Noto Sans Tamil');
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Consolas'), local('Liberation Mono'), local('Courier New');
+  size-adjust: 102%;
+}
+
+:root {
+  --rgb-canvas: 243 246 248;
+  --rgb-surface: 255 255 255;
+  --rgb-surface-muted: 234 240 242;
+  --rgb-border: 220 229 232;
+  --rgb-border-strong: 143 163 170;
+  --rgb-ink: 15 29 34;
+  --rgb-ink-muted: 75 96 104;
+  --rgb-brand: 13 110 118;
+  --rgb-brand-hover: 9 85 92;
+  --rgb-brand-fg: 255 255 255;
+  --rgb-brand-soft: 224 243 245;
+
+  --rgb-amber: 194 109 0;
+  --rgb-amber-text: 138 75 0;
+  --rgb-amber-bg: 254 243 199;
+
+  --rgb-crimson: 185 28 28;
+  --rgb-crimson-bg: 254 226 226;
+
+  --rgb-urgent: 194 65 12;
+  --rgb-urgent-bg: 255 237 213;
+
+  --rgb-success: 15 107 78;
+  --rgb-success-bg: 230 244 239;
+
+  --rgb-indigo: 55 48 163;
+  --rgb-indigo-bg: 224 231 255;
+
+  --color-canvas: #F3F6F8;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EAF0F2;
+  --color-border: #DCE5E8;
+  --color-border-strong: #8FA3AA;
+  --color-ink: #0F1D22;
+  --color-ink-muted: #4B6068;
+  --color-brand: #0D6E76;
+  --color-brand-hover: #09555C;
+  --color-brand-fg: #FFFFFF;
+  --color-brand-soft: #E0F3F5;
+
+  --shadow-card: 0 1px 2px rgba(15, 29, 34, 0.04), 0 8px 24px -12px rgba(13, 110, 118, 0.10);
+  --shadow-floating: 0 12px 32px -8px rgba(15, 29, 34, 0.14), 0 2px 6px rgba(15, 29, 34, 0.06);
+}
+
+.dark {
+  --rgb-canvas: 10 16 20;
+  --rgb-surface: 17 26 32;
+  --rgb-surface-muted: 25 37 45;
+  --rgb-border: 35 51 61;
+  --rgb-border-strong: 74 96 107;
+  --rgb-ink: 240 246 248;
+  --rgb-ink-muted: 152 172 181;
+  --rgb-brand: 40 194 206;
+  --rgb-brand-hover: 66 211 223;
+  --rgb-brand-fg: 7 19 22;
+  --rgb-brand-soft: 16 53 59;
+
+  --rgb-amber: 245 158 11;
+  --rgb-amber-text: 251 191 36;
+  --rgb-amber-bg: 51 34 6;
+
+  --rgb-crimson: 248 113 113;
+  --rgb-crimson-bg: 59 18 20;
+
+  --rgb-urgent: 251 146 60;
+  --rgb-urgent-bg: 61 26 8;
+
+  --rgb-success: 52 211 153;
+  --rgb-success-bg: 13 46 34;
+
+  --rgb-indigo: 165 180 252;
+  --rgb-indigo-bg: 30 27 75;
+
+  --color-canvas: #0A1014;
+  --color-surface: #111A20;
+  --color-surface-muted: #19252D;
+  --color-border: #23333D;
+  --color-border-strong: #4A606B;
+  --color-ink: #F0F6F8;
+  --color-ink-muted: #98ACB5;
+  --color-brand: #28C2CE;
+  --color-brand-hover: #42D3DF;
+  --color-brand-fg: #071316;
+  --color-brand-soft: #10353B;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -14px rgba(0, 0, 0, 0.65);
+  --shadow-floating: 0 20px 44px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: 'Plus Jakarta Sans Variable', 'Noto Sans Tamil', 'Plus Jakarta Fallback', 'Tamil Fallback', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  html[lang='ta'] {
+    line-height: 1.6;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -12%, rgba(40, 194, 206, 0.11), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 90% 10%, rgba(13, 110, 118, 0.06), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .civic-card {
+    @apply rounded-2xl border border-border bg-surface/95 shadow-card backdrop-blur-sm;
+  }
+
+  .civic-table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-border bg-surface/95 shadow-card backdrop-blur-sm;
+  }
+
+  .civic-select {
+    @apply min-h-[44px] w-full rounded-xl border border-border-strong/65 bg-surface px-3 text-sm text-ink transition-all duration-150 hover:border-border-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60;
+  }
+}
+
+.font-ticket {
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono Fallback', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
